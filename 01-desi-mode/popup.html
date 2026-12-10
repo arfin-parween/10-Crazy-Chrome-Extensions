@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Desi Mode</h1>
+      <p class="tagline">Internet, ab apni bhasha mein</p>
+    </div>
+  </header>
+
+  <label class="row switch">
+    <span>Desi Mode on</span>
+    <input type="checkbox" id="enabled">
+    <span class="slider"></span>
+  </label>
+
+  <fieldset class="row spice">
+    <legend>Spice level</legend>
+    <label><input type="radio" name="spice" value="mild"> 🌶 Mild <small>buttons and menus only</small></label>
+    <label><input type="radio" name="spice" value="full"> 🌶🌶🌶 Full masala <small>every word, everywhere</small></label>
+  </fieldset>
+
+  <label class="row switch" id="site-row">
+    <span>Pause on <b id="host">this site</b></span>
+    <input type="checkbox" id="paused">
+    <span class="slider"></span>
+  </label>
+
+  <p class="count" id="count"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

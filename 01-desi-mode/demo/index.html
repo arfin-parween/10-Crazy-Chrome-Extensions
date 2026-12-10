@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Boring Corp Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; color: #1d1d1f; background: #f4f5f7; }
+    nav { display: flex; gap: 22px; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid #e3e4e8; }
+    nav .brand { font-weight: 700; margin-right: auto; }
+    nav a { color: #444; text-decoration: none; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 28px auto; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e3e4e8; border-radius: 10px; padding: 20px 22px; }
+    h2 { margin: 0 0 14px; font-size: 17px; }
+    label { display: block; font-size: 13px; color: #555; margin: 10px 0 4px; }
+    input[type=text], input[type=password], input[type=search], textarea { width: 100%; padding: 8px 10px; border: 1px solid #cfd1d6; border-radius: 6px; font: inherit; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button, input[type=submit] { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #cfd1d6; background: #fff; cursor: pointer; }
+    button.primary, input.primary { background: #2f5bea; color: #fff; border-color: #2f5bea; }
+    .danger { color: #c62828; border-color: #f0b4b4; }
+    .toast { margin-top: 14px; padding: 10px 14px; border-radius: 6px; background: #fdecea; color: #a12622; }
+    .toast b { margin-right: 6px; }
+    .ok { background: #e7f6ea; color: #1b6b2a; }
+    .muted { color: #777; font-size: 13px; }
+    code { background: #f0f1f4; padding: 1px 5px; border-radius: 4px; }
+    .wide { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">Boring Corp</span>
+    <a href="#">Home</a>
+    <a href="#">Explore</a>
+    <a href="#">Notifications</a>
+    <a href="#">Settings</a>
+    <a href="#">Help</a>
+    <button class="primary">Log out</button>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h2>Welcome back</h2>
+      <form onsubmit="return false">
+        <label for="u">Username</label>
+        <input id="u" type="text" placeholder="Search">
+        <label for="p">Password</label>
+        <input id="p" type="password" placeholder="Password">
+        <div class="buttons">
+          <input type="submit" value="Submit" class="primary">
+          <button type="button">Cancel</button>
+          <a href="#" class="muted">Forgot password?</a>
+        </div>
+      </form>
+      <div class="toast" role="alert"><b>Error</b> Something went wrong. Please try again.</div>
+    </section>
+
+    <section class="card">
+      <h2>Your cart</h2>
+      <p>Wireless mouse &middot; Quantity 1 &middot; Price ₹799</p>
+      <div class="buttons">
+        <button class="primary">Checkout</button>
+        <button>Save</button>
+        <button class="danger">Delete</button>
+        <button>Share</button>
+      </div>
+      <div class="toast ok" role="status" id="status">Loading...</div>
+    </section>
+
+    <section class="card wide">
+      <h2>Latest update</h2>
+      <p id="article">We are excited to share our new release. You can now save drafts, share them with your team and download a copy for later. If you see an error, please try again or contact help.</p>
+      <p class="muted">Code is never touched: <code>if (error) submit(form)</code></p>
+      <textarea rows="2">Text you type stays exactly as you typed it: Submit, Cancel, Error.</textarea>
+      <div class="buttons">
+        <button>Read more</button>
+        <button>Subscribe</button>
+        <button>Like</button>
+        <button>Reply</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simulate a page that changes after load, like a React app or a toast.
+    setTimeout(() => {
+      document.getElementById("status").textContent = "Success";
+    }, 1200);
+  </script>
+</body>
+</html>
