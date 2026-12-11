@@ -2,6 +2,8 @@
 
 **Day 1 of [10 Crazy Chrome Extensions](../README.md)**
 
+📝 **Read the build story on Medium:** [I built a Chrome extension that turns every website Hinglish](https://medium.com/@arfinparween/i-built-a-chrome-extension-that-turns-every-website-hinglish-6bce687cd5b5)
+
 Turns boring website words into Hinglish. *Submit* becomes **Bhej do**, *Error* becomes **Arre yaar**, *Log out* becomes **Nikal lo**. It works on every website.
 
 | Before | After |

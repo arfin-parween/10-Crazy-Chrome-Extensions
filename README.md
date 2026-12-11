@@ -6,7 +6,7 @@ The first five are pure JavaScript. The last five use an LLM API.
 
 | # | Extension | What it does | Status |
 |---|---|---|---|
-| 1 | [🌶 Desi Mode](01-desi-mode) | Swaps boring website words with Hinglish. *Submit* → *Bhej do*, *Error* → *Arre yaar* | ✅ Done |
+| 1 | [🌶 Desi Mode](01-desi-mode) | Swaps boring website words with Hinglish. *Submit* → *Bhej do*, *Error* → *Arre yaar* · [📝 Medium post](https://medium.com/@arfinparween/i-built-a-chrome-extension-that-turns-every-website-hinglish-6bce687cd5b5) | ✅ Done |
 | 2 | [⛓ Doomscroll Jail](02-doomscroll-jail) | After 10 minutes of Shorts or Reels, the page locks until you solve a coding or stats question | ✅ Done |
 | 3 | [👩 Mom Mode](03-mom-mode) | Browse too long and a mom voice says *"Beta, so jao ab"* while the screen dims | ✅ Done |
 | 4 | 🪦 Tab Graveyard | Tabs untouched for days get buried in a graveyard with tombstones. Revive or forget them | 🔜 Coming soon |
