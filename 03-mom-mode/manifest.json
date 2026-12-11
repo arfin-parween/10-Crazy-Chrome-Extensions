@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Mom Mode",
+  "version": "1.0.0",
+  "description": "Browse too long and Mummy shows up: \"Beta, so jao ab.\" She dims the screen and gets angrier every time you snooze.",
+  "permissions": ["storage", "alarms", "idle", "tts", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mom Mode",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lines.js", "mom-state.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

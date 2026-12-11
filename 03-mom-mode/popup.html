@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>Mom Mode</h1>
+      <p class="tagline">Mummy is watching your screen time</p>
+    </div>
+  </header>
+
+  <section class="status" id="status">
+    <p class="big" id="status-text">Loading…</p>
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <p class="small" id="status-sub"></p>
+  </section>
+
+  <button class="call" id="call" type="button">📞 Call Mummy now</button>
+
+  <label class="row">
+    <span>Break reminder after</span>
+    <select id="limit">
+      <option value="1">1 min (demo)</option>
+      <option value="30">30 min</option>
+      <option value="45">45 min</option>
+      <option value="60">1 hour</option>
+      <option value="90">1.5 hours</option>
+      <option value="120">2 hours</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <label class="inline"><input type="checkbox" id="bedtimeOn"> Bedtime</label>
+    <input type="time" id="bedtime" aria-label="Bedtime">
+  </div>
+
+  <label class="row">
+    <span>Break length</span>
+    <select id="breakMinutes">
+      <option value="5">5 min</option>
+      <option value="10">10 min</option>
+      <option value="15">15 min</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <label class="inline"><input type="checkbox" id="voiceOn"> Mummy's voice</label>
+    <button class="test" id="test-voice" type="button">🔊 Test</button>
+  </div>
+
+  <p class="today" id="today"></p>
+
+  <script src="lines.js"></script>
+  <script src="mom-state.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
