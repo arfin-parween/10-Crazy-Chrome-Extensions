@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Doomscroll Jail</h1>
+      <p class="tagline">Scroll less. Learn something on the way out.</p>
+    </div>
+  </header>
+
+  <section class="status" id="status">
+    <p class="big" id="status-text">Loading…</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p class="small" id="status-sub"></p>
+  </section>
+
+  <label class="row">
+    <span>Daily scroll budget</span>
+    <select id="limit">
+      <option value="1">1 min (demo)</option>
+      <option value="5">5 min</option>
+      <option value="10">10 min</option>
+      <option value="15">15 min</option>
+      <option value="20">20 min</option>
+      <option value="30">30 min</option>
+    </select>
+  </label>
+
+  <fieldset class="group">
+    <legend>Jail these sites</legend>
+    <div id="sites"></div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Bail questions</legend>
+    <label class="check"><input type="checkbox" data-topic="coding"> 💻 Coding <small>JS, Python, SQL, Big-O</small></label>
+    <label class="check"><input type="checkbox" data-topic="stats"> 📊 Stats <small>probability, mean, median</small></label>
+  </fieldset>
+
+  <p class="today" id="today"></p>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

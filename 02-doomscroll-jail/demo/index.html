@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ScrollStream (demo feed)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-snap-type: y mandatory; }
+    body { margin: 0; background: #000; font: 15px/1.4 system-ui, "Segoe UI", sans-serif; color: #fff; }
+    .top { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 22px; background: linear-gradient(#000c, transparent); font-weight: 700; }
+    .top small { font-weight: 400; color: #bbb; }
+    .reel { height: 100vh; scroll-snap-align: start; display: grid; place-items: center; }
+    .clip { position: relative; width: min(420px, 92vw); height: 92vh; border-radius: 18px; overflow: hidden; display: grid; place-items: center; }
+    .clip .emoji { font-size: 120px; filter: drop-shadow(0 10px 30px #0006); }
+    .clip .cap { position: absolute; left: 18px; right: 70px; bottom: 22px; }
+    .clip .cap b { display: block; margin-bottom: 4px; }
+    .clip .side { position: absolute; right: 14px; bottom: 30px; display: grid; gap: 18px; text-align: center; font-size: 12px; }
+    .clip .side span { display: block; font-size: 26px; }
+    video { display: none; }
+  </style>
+</head>
+<body>
+  <div class="top"><span>ScrollStream</span><small>demo feed · set the budget to "1 min (demo)" in the popup</small></div>
+  <video id="player" autoplay loop></video>
+  <main id="feed"></main>
+
+  <script>
+    // An endless fake feed: exactly the kind of page Doomscroll Jail exists for.
+    const clips = [
+      ["😹", "Cat knocks glass off table (part 47)", "#ff7a59, #ffb347"],
+      ["🍕", "Rating every pizza in Mumbai until I find the best", "#f857a6, #ff5858"],
+      ["🏋️", "POV: day 1 of gym vs day 2", "#4776e6, #8e54e9"],
+      ["🤯", "This life hack will change everything (it won't)", "#11998e, #38ef7d"],
+      ["🐶", "Dog hears the word 'walk'", "#fc4a1a, #f7b733"],
+      ["💸", "I saved ₹1 lakh by doing this ONE thing", "#232526, #414345"],
+      ["🎧", "Song stuck in your head for the next 3 days", "#00c6ff, #0072ff"],
+      ["🍜", "Making Maggi at 3 AM, a documentary", "#ee0979, #ff6a00"]
+    ];
+    const feed = document.getElementById("feed");
+    let n = 0;
+    function addClips(count) {
+      for (let i = 0; i < count; i++, n++) {
+        const [emoji, caption, colors] = clips[n % clips.length];
+        const reel = document.createElement("section");
+        reel.className = "reel";
+        reel.innerHTML = `<div class="clip" style="background: linear-gradient(160deg, ${colors})">
+          <div class="emoji">${emoji}</div>
+          <div class="cap"><b>@creator_${(n * 37) % 900 + 100}</b>${caption}</div>
+          <div class="side"><div><span>❤️</span>${(n * 7919) % 900 + 100}K</div><div><span>💬</span>${(n * 131) % 90 + 10}K</div><div><span>↗️</span>Share</div></div>
+        </div>`;
+        feed.appendChild(reel);
+      }
+    }
+    addClips(10);
+    window.addEventListener("scroll", () => {
+      if (innerHeight + scrollY > document.body.scrollHeight - innerHeight * 2) addClips(5);
+    });
+  </script>
+</body>
+</html>
