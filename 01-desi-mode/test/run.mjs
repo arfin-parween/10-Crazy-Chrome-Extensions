@@ -28,9 +28,28 @@ if (!chrome) {
 const work = mkdtempSync(join(tmpdir(), "desi-test-"));
 const demo = readFileSync(join(root, "demo/index.html"), "utf8");
 const src = (f) => pathToFileURL(join(root, f)).href;
+// aria-label cases, added to the test page only (off-screen, so the
+// screenshots don't change).
+const ariaFixture = `
+<div style="position:absolute;left:-9999px">
+  <button id="a-same" aria-label="Submit">Submit</button>
+  <button id="a-icon" aria-label="Settings"><svg width="16" height="16"></svg></button>
+  <button id="a-diff" aria-label="Close dialog">Cancel</button>
+  <input id="a-input" type="submit" value="Submit" aria-label="Submit">
+  <button id="a-space" aria-label="sign   in">Sign in</button>
+  <button id="a-plain" aria-label="hello there">Hello there</button>
+  <button id="a-edit" aria-label="Cancel">Cancel</button>
+  <div id="a-late"></div>
+</div>
+<script>
+  setTimeout(() => {
+    document.getElementById("a-late").innerHTML = '<a id="a-link" href="#" aria-label="Log out">Log out</a>';
+    document.getElementById("a-edit").textContent = "Hello world"; // page relabels a swapped button
+  }, 1000);
+</script>`;
 const preview = demo.replace(
   "</body>",
-  ["test/chrome-stub.js", "dictionary.js", "content.js"]
+  ariaFixture + "\n" + ["test/chrome-stub.js", "dictionary.js", "content.js"]
     .map((f) => `<script src="${src(f)}"></script>`)
     .join("\n") + "\n</body>"
 );
@@ -74,12 +93,23 @@ check("textarea untouched", mild.includes("Text you type stays exactly as you ty
 const count = Number((mild.match(/data-desi-count="(\d+)"/) || [])[1] || 0);
 check(`badge count reported (${count})`, count > 20);
 
+const aria = (html, id) => (html.match(new RegExp(`id="${id}"[^>]*aria-label="([^"]*)"`)) || [])[1];
+check("aria-label follows matching visible text", aria(mild, "a-same") === "Bhej do");
+check("aria-label on icon-only button stays English", aria(mild, "a-icon") === "Settings");
+check("aria-label that differs from visible text stays", aria(mild, "a-diff") === "Close dialog");
+check("aria-label on submit input follows its value", aria(mild, "a-input") === "Bhej do");
+check("aria-label match ignores case and spacing", aria(mild, "a-space") === "Andar aao");
+check("aria-label left exactly as is when text has no swap", aria(mild, "a-plain") === "hello there");
+check("aria-label on element added later follows it", aria(mild, "a-link") === "Nikal lo");
+check("page relabel restores the page's own aria-label", aria(mild, "a-edit") === "Cancel");
+
 const full = dom("full");
 check("full masala swaps words in prose too", full.includes("You can now sambhal lo drafts, sabko dikhao them"));
 check("full masala still leaves code alone", full.includes("<code>if (error) submit(form)</code>"));
 
 const off = dom("off");
 check("disabled = page unchanged", off.includes(">Cancel</button>") && !off.includes("Rehne do"));
+check("disabled = aria-labels unchanged", aria(off, "a-same") === "Submit" && aria(off, "a-input") === "Submit");
 
 const shotsAt = process.argv.indexOf("--shots");
 if (shotsAt > -1) {

@@ -115,7 +115,75 @@
     }
   }
 
+  // ---------- aria-label ----------
+  // A screen reader or voice-control user needs the accessible name to match
+  // what's on screen ("label in name", WCAG 2.5.3). So an aria-label that
+  // repeats the visible text follows it into Hinglish. An aria-label with no
+  // visible text (icon buttons) is the only description some users get, so
+  // it stays in English.
+  const ARIA = "aria-label";
+  const norm = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
+  const isButtonInput = (el) =>
+    el.tagName === "INPUT" && BUTTON_INPUT_TYPES.has((el.type || "").toLowerCase());
+
+  // The element's visible text now, and as it was before we touched it.
+  function visibleText(el) {
+    if (isButtonInput(el)) {
+      const v = el.getAttribute("value") || "";
+      const e = (attrEdits.get(el) || {}).value;
+      return { current: v, original: e && e.swapped === v ? e.original : v };
+    }
+    let current = "";
+    let original = "";
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const e = textEdits.get(n);
+      current += n.nodeValue;
+      original += e && e.swapped === n.nodeValue ? e.original : n.nodeValue;
+    }
+    return { current, original };
+  }
+
+  function syncAria(el) {
+    const label = el.getAttribute(ARIA);
+    if (!label) return;
+    if (el.tagName === "INPUT" ? !isButtonInput(el) : isSkipped(el)) return;
+    const edits = attrEdits.get(el) || {};
+    const prev = edits[ARIA];
+    const ours = prev && prev.swapped === label;
+    const originalLabel = ours ? prev.original : label;
+    const { current, original } = visibleText(el);
+    let want = originalLabel;
+    if (norm(original) && norm(originalLabel) === norm(original) && norm(current) !== norm(original)) {
+      want = current.replace(/\s+/g, " ").trim();
+    }
+    if (want === label) return;
+    if (want === originalLabel) {
+      delete edits[ARIA]; // back to the page's own label
+    } else {
+      edits[ARIA] = { original: originalLabel, swapped: want };
+      attrEdits.set(el, edits);
+    }
+    el.setAttribute(ARIA, want);
+  }
+
+  // Run after a subtree is swapped: its own labels, and the nearest labelled
+  // ancestor, whose visible text may have just changed.
+  function syncAriaAround(root) {
+    const base = root.nodeType === Node.ELEMENT_NODE ? root : root.parentElement;
+    if (base) {
+      const anc = base.closest("[aria-label]");
+      if (anc) syncAria(anc);
+    }
+    if (root.querySelectorAll) root.querySelectorAll("[aria-label]").forEach(syncAria);
+  }
+
   function swapTree(root) {
+    swapSubtree(root);
+    syncAriaAround(root);
+  }
+
+  function swapSubtree(root) {
     if (root.nodeType === Node.TEXT_NODE) {
       swapTextNode(root);
       return;
@@ -168,9 +236,10 @@
     for (const el of attrEdits.keys()) if (!el.isConnected) attrEdits.delete(el);
   }
 
+  // aria-labels only mirror visible text that's already counted.
   function swapCount() {
     let n = textEdits.size;
-    for (const edits of attrEdits.values()) n += Object.keys(edits).length;
+    for (const edits of attrEdits.values()) n += Object.keys(edits).filter((k) => k !== ARIA).length;
     return n;
   }
 
@@ -222,7 +291,7 @@
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: [...ATTRS, "value"]
+      attributeFilter: [...ATTRS, "value", ARIA]
     });
   }
 

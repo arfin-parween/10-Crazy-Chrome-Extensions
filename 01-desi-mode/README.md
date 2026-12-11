@@ -30,6 +30,7 @@ To try it on the bundled demo page (`demo/index.html`), open the extension's **D
   - 🌶🌶🌶 **Full masala** swaps every matching word everywhere. Chaos.
 - **Keeps up with live pages**: toasts, React apps and infinite scroll get swapped as they appear.
 - **Doesn't break things**: it never touches code blocks, text boxes, or anything you're typing.
+- **Screen-reader friendly**: an `aria-label` that repeats a button's text follows it into Hinglish, so what you hear matches what you see. An `aria-label` on an icon-only button stays in English, since it's the only description some users get.
 - **Undo without a reload**: turn it off, or pause it for one site, and the original words come back.
 - **Badge counter** on the icon shows how many words it swapped on the page.
 
@@ -60,7 +61,7 @@ page loads ──► content.js walks every text node ──► regex swap from 
 
 ## Run the tests
 
-The test runs the real content script on the demo page in headless Chrome and checks the result (16 checks):
+The test runs the real content script on the demo page in headless Chrome and checks the result (25 checks, including 9 for `aria-label`):
 
 ```bash
 node test/run.mjs
@@ -73,6 +74,7 @@ node test/run.mjs --shots docs   # also re-render the screenshots
 - **A MutationObserver will trigger on its own edits.** Changing a text node fires another mutation. Calling `observer.takeRecords()` right after each batch drops those.
 - **Swapping every word everywhere ruins pages.** "I like this" turning into "I Pasand aaya this" is funny once. Limiting single words to UI text made it something you can actually leave on.
 - **Order matters.** If *back* is tried before *Welcome back*, you get "Swagat hai peeche". Sorting longest first fixes it.
+- **Translating the screen but not the accessible name breaks voice control.** A button showing "Bhej do" with `aria-label="Submit"` won't respond to "click Bhej do" (WCAG 2.5.3, label in name). Now an `aria-label` that matched the visible text gets updated with it; one that doesn't match is left alone. A reader pointed this out in a comment on the Medium post.
 - **Manifest V3 is simple for this.** One content script, one tiny service worker for the badge, and `storage` + `activeTab` permissions. No host permissions beyond the content script match.
 
 ## Privacy
