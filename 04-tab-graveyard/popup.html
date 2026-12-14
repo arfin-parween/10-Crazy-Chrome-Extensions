@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>Tab Graveyard</h1>
+      <p class="tagline">Where forgotten tabs rest in peace</p>
+    </div>
+  </header>
+
+  <section class="status">
+    <p class="big" id="open-count">Counting tabs…</p>
+    <p class="label">Next to go</p>
+    <ol class="next" id="next"></ol>
+  </section>
+
+  <button class="primary" id="open" type="button">🪦 Open the graveyard</button>
+  <button class="secondary" id="sweep" type="button">⚰️ Bury forgotten tabs now</button>
+
+  <label class="row">
+    <span>Bury tabs I haven't seen for</span>
+    <select id="after">
+      <option value="1">1 min (demo)</option>
+      <option value="1440">1 day</option>
+      <option value="4320">3 days</option>
+      <option value="10080">1 week</option>
+      <option value="20160">2 weeks</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <label class="inline"><input type="checkbox" id="enabled"> Auto-bury</label>
+  </div>
+
+  <div class="row" id="spare-row" hidden>
+    <label class="inline"><input type="checkbox" id="spare"> <span id="spare-label">Never bury this site</span></label>
+  </div>
+
+  <p class="today" id="today"></p>
+
+  <script src="graveyard-state.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

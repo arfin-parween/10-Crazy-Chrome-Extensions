@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Graveyard demo</title>
+  <style>
+    body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #1d1d1f; background: #f4f2ee; }
+    main { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font: 700 34px/1.15 Georgia, serif; margin: 0 0 8px; }
+    .lead { color: #55555c; margin: 0 0 28px; }
+    ol { padding-left: 22px; }
+    li { margin-bottom: 10px; }
+    .tabs { display: grid; gap: 8px; margin: 12px 0 4px; padding: 0; list-style: none; }
+    .tabs a { display: block; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #e2e0db; color: inherit; text-decoration: none; }
+    .tabs a:hover { border-color: #1b2142; }
+    .tabs a:focus-visible { outline: 3px solid #1b2142; outline-offset: 2px; }
+    kbd { font: 13px ui-monospace, Consolas, monospace; padding: 1px 5px; border: 1px solid #ccc; border-radius: 4px; background: #fff; }
+    .note { font-size: 14px; color: #6b6b70; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🪦 Tab Graveyard demo</h1>
+    <p class="lead">Six tabs you'll never read, ready to be buried.</p>
+    <ol>
+      <li>Click the extension and set <strong>Bury tabs I haven't seen for</strong> to <strong>1 min (demo)</strong>.</li>
+      <li>Open all six tabs below. <kbd>Ctrl</kbd>+click (<kbd>⌘</kbd>+click on a Mac) opens them in the background.
+        <ul class="tabs">
+          <li><a href="tab.html?t=Watch+later%3A+3-hour+Rust+tutorial&e=🎬" target="_blank">🎬 Watch later: 3-hour Rust tutorial</a></li>
+          <li><a href="tab.html?t=How+do+I+center+a+div%3F&e=🤔" target="_blank">🤔 How do I center a div?</a></li>
+          <li><a href="tab.html?t=Cart+(1+item)+-+Mechanical+keyboard&e=🛒" target="_blank">🛒 Cart (1 item): Mechanical keyboard</a></li>
+          <li><a href="tab.html?t=awesome-productivity%3A+README&e=⭐" target="_blank">⭐ awesome-productivity: README</a></li>
+          <li><a href="tab.html?t=12+min+read%3A+How+I+organise+my+tabs&e=📖" target="_blank">📖 12 min read: How I organise my tabs</a></li>
+          <li><a href="tab.html?t=Wikipedia%3A+List+of+lists+of+lists&e=🐇" target="_blank">🐇 Wikipedia: List of lists of lists</a></li>
+        </ul>
+      </li>
+      <li>Stay on this tab for a minute or two. Don't click the new tabs.</li>
+      <li>Watch them disappear, then click the extension and <strong>Open the graveyard</strong>.</li>
+    </ol>
+    <p class="note">In a hurry? After a minute, click <strong>Bury forgotten tabs now</strong> in the popup. To revive these demo tabs, turn on <strong>Allow access to file URLs</strong> in the extension's Details, since they're local files.</p>
+  </main>
+</body>
+</html>

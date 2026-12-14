@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Graveyard</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="graveyard.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="moon"></div></div>
+
+  <header>
+    <h1><img src="icons/icon48.png" alt="" width="40" height="40"> Tab Graveyard</h1>
+    <p class="count" id="count">Digging…</p>
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search the graves" aria-label="Search the graves">
+      <button type="button" class="ghost" id="forget-all">🕯️ Forget all</button>
+    </div>
+  </header>
+
+  <main id="yard"></main>
+
+  <div class="fog" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <script src="graveyard-state.js"></script>
+  <script src="graveyard.js"></script>
+</body>
+</html>
