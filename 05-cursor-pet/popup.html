@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>Cursor Pet</h1>
+      <p class="tagline">A tiny friend for every tab</p>
+    </div>
+  </header>
+
+  <div class="pets" id="pets" role="group" aria-label="Choose your pet"></div>
+
+  <p class="stats" id="stats"></p>
+
+  <label class="row">
+    <span>Size</span>
+    <select id="size">
+      <option value="small">Small</option>
+      <option value="medium">Medium</option>
+      <option value="large">Large</option>
+    </select>
+  </label>
+
+  <label class="row">
+    <span>Speed</span>
+    <select id="speed">
+      <option value="chill">Chill</option>
+      <option value="normal">Normal</option>
+      <option value="zoomies">Zoomies</option>
+    </select>
+  </label>
+
+  <label class="row">
+    <span>Naps after</span>
+    <select id="sleepAfter">
+      <option value="15">15 seconds idle</option>
+      <option value="30">30 seconds idle</option>
+      <option value="60">1 minute idle</option>
+      <option value="120">2 minutes idle</option>
+    </select>
+  </label>
+
+  <div class="row">
+    <label class="inline"><input type="checkbox" id="enabled"> Show my pet</label>
+  </div>
+
+  <div class="row" id="hide-row" hidden>
+    <label class="inline"><input type="checkbox" id="hide"> <span id="hide-label">Hide on this site</span></label>
+  </div>
+
+  <script src="pet-state.js"></script>
+  <script src="pets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

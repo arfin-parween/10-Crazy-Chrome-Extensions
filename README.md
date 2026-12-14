@@ -10,7 +10,7 @@ The first five are pure JavaScript. The last five use an LLM API.
 | 2 | [⛓ Doomscroll Jail](02-doomscroll-jail) | After 10 minutes of Shorts or Reels, the page locks until you solve a coding or stats question | ✅ Done |
 | 3 | [👩 Mom Mode](03-mom-mode) | Browse too long and a mom voice says *"Beta, so jao ab"* while the screen dims | ✅ Done |
 | 4 | [🪦 Tab Graveyard](04-tab-graveyard) | Tabs untouched for days get buried in a graveyard with tombstones. Revive or forget them | ✅ Done |
-| 5 | 🐈 Cursor Pet | A tiny pet follows your cursor on every site and falls asleep when you're idle | 🔜 Coming soon |
+| 5 | [🐈 Cursor Pet](05-cursor-pet) | A tiny pet follows your cursor on every site, naps when you're idle, and gives you hearts when you click it | ✅ Done |
 | 6 | 🔥 Roast My Code | An AI button on any GitHub file or PR gives a savage but useful code review | 🔜 Coming soon |
 | 7 | 📝 YouTube Exam Mode | Pauses tutorials every few minutes and quizzes you on what was just explained | 🔜 Coming soon |
 | 8 | 📈 LinkedIn Cringe Meter | Scores LinkedIn posts for cringe (*"I'm humbled to announce…"*) on a meter | 🔜 Coming soon |

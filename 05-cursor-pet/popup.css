@@ -1,0 +1,45 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #ececef;
+  --accent: #f4a259;
+  --accent-dark: #c96f1f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 14px 16px 12px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  border-top: 4px solid var(--accent);
+}
+
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+h1 { font-size: 16px; margin: 0; }
+.tagline { margin: 0; color: var(--muted); font-size: 12px; }
+
+.pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pets button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px 6px; border: 2px solid var(--line); border-radius: 12px;
+  background: #fff; font: inherit; font-weight: 600; cursor: pointer; color: var(--ink);
+}
+.pets button:hover { border-color: #f6c99a; }
+.pets button[aria-pressed=true] { border-color: var(--accent); background: #fff6ec; }
+.pets button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.pets svg { width: 52px; height: 52px; overflow: visible; }
+.pets .eyes-shut, .pets .mouth-happy { display: none; }
+
+.stats { margin: 12px 0 4px; padding: 10px 12px; border-radius: 10px; background: #fff6ec; line-height: 1.5; }
+.stats strong { font-size: 14px; }
+.stats .small { color: var(--muted); }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.row[hidden] { display: none; }
+.inline { display: flex; align-items: center; gap: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.inline input { accent-color: var(--accent-dark); }
+select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid #cfcfd4; }

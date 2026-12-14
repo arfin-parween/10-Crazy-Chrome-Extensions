@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Pet Park (Cursor Pet demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font: 17px/1.6 system-ui, "Segoe UI", sans-serif; color: #1d1d1f;
+      background: linear-gradient(180deg, #cfe9ff 0%, #eaf6ff 55%, #bfe3a4 55%, #a6d58a 100%); }
+    header { padding: 18px 28px; display: flex; justify-content: space-between; font-weight: 600; }
+    header span { color: #4d6a80; font-weight: 400; }
+    main { max-width: 640px; margin: 40px auto 0; padding: 0 22px; }
+    h1 { font: 700 40px/1.1 Georgia, serif; margin: 0 0 10px; }
+    .lead { color: #3f5566; margin: 0 0 22px; }
+    .card { background: rgba(255, 255, 255, .85); border-radius: 16px; padding: 18px 22px; box-shadow: 0 6px 20px rgba(0, 0, 0, .08); }
+    ol { margin: 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .sun { position: fixed; top: 84px; right: 7%; width: 70px; height: 70px; border-radius: 50%; background: #ffd35c; box-shadow: 0 0 40px 10px rgba(255, 211, 92, .5); }
+    .tree { position: fixed; bottom: 34%; width: 16px; height: 70px; background: #8a5a3b; border-radius: 4px; }
+    .tree::before { content: ""; position: absolute; left: -32px; top: -60px; width: 80px; height: 80px; border-radius: 50%; background: #5aa65a; }
+    .t1 { left: 8%; } .t2 { right: 12%; bottom: 30%; }
+  </style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="tree t1"></div>
+  <div class="tree t2"></div>
+  <header>The Pet Park <span>Cursor Pet demo page</span></header>
+  <main>
+    <h1>Your pet wants to play.</h1>
+    <p class="lead">It lives in the bottom-left corner of every page until you move your mouse.</p>
+    <div class="card">
+      <ol>
+        <li><strong>Move your mouse.</strong> Your pet walks over and sits next to it.</li>
+        <li><strong>Click your pet.</strong> Hearts.</li>
+        <li><strong>Stop touching anything for 30 seconds.</strong> It curls up and naps. Move the mouse to wake it up.</li>
+        <li><strong>Click the extension</strong> to switch pets, or try <em>Zoomies</em> speed.</li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>
