@@ -1,0 +1,14 @@
+{
+  "name": "roast-my-code",
+  "private": true,
+  "description": "Builds vendor/anthropic.js, the Anthropic SDK bundled for the extension's service worker.",
+  "scripts": {
+    "build": "esbuild build/sdk-entry.js --bundle --format=iife --global-name=AnthropicSDK --platform=browser --target=chrome120 --outfile=vendor/anthropic.js --minify --legal-comments=eof \"--banner:js=/* @anthropic-ai/sdk, bundled with esbuild. Apache-2.0: see vendor/anthropic-sdk-LICENSE */\"",
+    "test": "node test/run.mjs",
+    "postbuild": "node build/after-build.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "esbuild": "^0.28.2"
+  }
+}

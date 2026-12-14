@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Roast My Code",
+  "version": "1.0.0",
+  "description": "A 🔥 button on any GitHub file or pull request gives you a savage but useful code review from Claude.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://patch-diff.githubusercontent.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Roast My Code settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["roast-core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

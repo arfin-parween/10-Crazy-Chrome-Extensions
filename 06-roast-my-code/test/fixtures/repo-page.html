@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+{{CSP}}
+<style>
+  body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f8fa; color: #1f2328; }
+  .top { background: #24292f; color: #fff; padding: 14px 24px; font-weight: 600; }
+  .top small { color: #9da7b1; font-weight: 400; margin-left: 10px; }
+  main { max-width: 1000px; margin: 24px auto; padding: 0 24px; }
+  .crumbs { font-size: 18px; margin-bottom: 14px; }
+  .crumbs b { color: #0969da; font-weight: 600; }
+  .file { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+  .file .bar { padding: 10px 16px; border-bottom: 1px solid #d0d7de; background: #f6f8fa; color: #59636e; }
+  pre { margin: 0; padding: 12px 0; font: 13px/20px ui-monospace, Consolas, monospace; counter-reset: line; overflow-x: auto; }
+  pre span { display: block; padding: 0 16px; }
+  pre span::before { counter-increment: line; content: counter(line); display: inline-block; width: 36px; color: #8c959f; text-align: right; margin-right: 16px; }
+</style>
+</head>
+<body>
+<div class="top">Demo repo viewer <small>test page for Roast My Code</small></div>
+<main>
+  <div class="crumbs"><b>{{REPO}}</b> / {{PATH}}</div>
+  <div class="file"><div class="bar">{{BAR}}</div><pre id="code"></pre></div>
+</main>
+<script>
+  // Show the code like a repo viewer would, one line per span.
+  fetch({{RAW}}).then((r) => r.ok ? r.text() : "").then((t) => {
+    const pre = document.getElementById("code");
+    for (const line of t.replace(/\n$/, "").split("\n")) {
+      const s = document.createElement("span");
+      s.textContent = line || " ";
+      pre.append(s);
+    }
+  });
+</script>
+{{SCRIPTS}}
+</body>
+</html>
