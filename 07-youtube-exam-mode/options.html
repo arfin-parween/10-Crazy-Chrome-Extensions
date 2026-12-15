@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Exam Mode settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="" width="56" height="56">
+      <div>
+        <h1>YouTube Exam Mode</h1>
+        <p class="tagline">Pauses tutorials every few minutes and quizzes you on what was just explained</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="key-h">
+      <h2 id="key-h">1. Your Anthropic API key</h2>
+      <p>The questions are written by Claude, using your own API key. Create one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>.</p>
+      <div class="key-row">
+        <label for="key" class="sr-only">API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+        <button id="show" type="button" class="ghost" aria-pressed="false">Show</button>
+      </div>
+      <div class="key-row">
+        <button id="save" type="button">Save and check</button>
+        <button id="forget" type="button" class="ghost">Remove key</button>
+      </div>
+      <p id="key-status" class="status" role="status"></p>
+      <p class="note">The key is saved in this browser only (not synced) and is sent only to <code>api.anthropic.com</code>. YouTube never sees it.</p>
+    </section>
+
+    <section aria-labelledby="every-h">
+      <h2 id="every-h">2. How often</h2>
+      <div class="choices row" role="radiogroup" aria-labelledby="every-h" id="every"></div>
+      <p class="note">A quiz comes at every mark of the video: with 5 minutes, at 5:00, 10:00, 15:00 and so on, plus one for the last part when the video ends.</p>
+    </section>
+
+    <section aria-labelledby="count-h">
+      <h2 id="count-h">3. Questions per quiz</h2>
+      <div class="choices row" role="radiogroup" aria-labelledby="count-h" id="count"></div>
+    </section>
+
+    <section aria-labelledby="mode-h">
+      <h2 id="mode-h">4. How strict</h2>
+      <div class="choices" role="radiogroup" aria-labelledby="mode-h" id="mode"></div>
+    </section>
+
+    <section aria-labelledby="model-h">
+      <h2 id="model-h">5. Model</h2>
+      <div id="models" class="choices" role="radiogroup" aria-labelledby="model-h"></div>
+      <p class="note">Anthropic bills each quiz to your key, by the tokens it reads and writes. Each quiz shows what it cost.</p>
+    </section>
+
+    <section aria-labelledby="lang-h">
+      <h2 id="lang-h">6. Language</h2>
+      <div class="choices row" role="radiogroup" aria-labelledby="lang-h" id="language"></div>
+      <p class="note">The questions come in this language whatever language the video is in.</p>
+    </section>
+
+    <section aria-labelledby="auto-h">
+      <h2 id="auto-h">7. Starting it</h2>
+      <label class="check"><input type="checkbox" id="auto"> Turn Exam Mode on for every video I open</label>
+      <p class="note">Off: it starts when you click <strong>🎓 Exam Mode</strong> on the player, for that video only.</p>
+    </section>
+
+    <section aria-labelledby="privacy-h">
+      <h2 id="privacy-h">What gets sent</h2>
+      <p>When Exam Mode is on, it reads the video's transcript from YouTube's own transcript panel. Before each quiz, the transcript of just that part, with the video's title, is sent to Anthropic with your key. Nothing is sent anywhere else, and nothing at all for videos where Exam Mode is off.</p>
+    </section>
+  </main>
+  <script src="exam-core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

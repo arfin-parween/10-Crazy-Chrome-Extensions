@@ -12,7 +12,7 @@ The first five are pure JavaScript. The last five use an LLM API.
 | 4 | [🪦 Tab Graveyard](04-tab-graveyard) | Tabs untouched for days get buried in a graveyard with tombstones. Revive or forget them | ✅ Done |
 | 5 | [🐈 Cursor Pet](05-cursor-pet) | A tiny pet follows your cursor on every site, naps when you're idle, and gives you hearts when you click it | ✅ Done |
 | 6 | [🔥 Roast My Code](06-roast-my-code) | An AI button on any GitHub file or PR gives a savage but useful code review | ✅ Done |
-| 7 | 📝 YouTube Exam Mode | Pauses tutorials every few minutes and quizzes you on what was just explained | 🔜 Coming soon |
+| 7 | [🎓 YouTube Exam Mode](07-youtube-exam-mode) | Pauses tutorials every few minutes and quizzes you on what was just explained | ✅ Done |
 | 8 | 📈 LinkedIn Cringe Meter | Scores LinkedIn posts for cringe (*"I'm humbled to announce…"*) on a meter | 🔜 Coming soon |
 | 9 | 🗺 Explain This Repo | One click on any GitHub repo gives an AI walkthrough of the architecture and where to start | 🔜 Coming soon |
 | 10 | 🎙 Page to Podcast | Turns any article into a two-person Hinglish podcast with an LLM and text-to-speech | 🔜 Coming soon |

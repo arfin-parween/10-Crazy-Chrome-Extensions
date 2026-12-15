@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Exam Mode",
+  "version": "1.0.0",
+  "description": "Pauses YouTube tutorials every few minutes and quizzes you on what was just explained, with questions written by Claude.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*", "https://api.anthropic.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Exam Mode settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["exam-core.js", "transcript.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

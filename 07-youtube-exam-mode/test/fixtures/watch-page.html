@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{CSP}}
+<title>{{TITLE}} - YouTube</title>
+<style>
+  body { margin: 0; background: #0f0f0f; color: #f1f1f1; font: 14px/1.4 Roboto, system-ui, "Segoe UI", sans-serif; }
+  .top { height: 56px; display: flex; align-items: center; padding: 0 24px; font-weight: 700; font-size: 18px; border-bottom: 1px solid #272727; }
+  .top small { font-weight: 400; color: #aaa; font-size: 13px; margin-left: 10px; }
+  main { display: flex; gap: 24px; padding: 24px; align-items: flex-start; }
+  .left { flex: 1; min-width: 0; }
+  #movie_player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+  #movie_player video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frame { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, #1e2a44, #05070d 70%); }
+  .frame pre { margin: 0; font: 20px/1.5 "Cascadia Code", Consolas, monospace; color: #9fe6a0; background: rgba(0,0,0,.45); padding: 18px 26px; border-radius: 10px; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.25); }
+  .bar i { display: block; height: 100%; background: #f00; width: 0; }
+  #movie_player.ad-showing .frame { background: #4a3b00; }
+  h1 { font-size: 20px; margin: 12px 0 8px; }
+  .desc { background: #272727; border-radius: 12px; padding: 12px; }
+  ytd-video-description-transcript-section-renderer { display: block; margin-top: 10px; }
+  ytd-video-description-transcript-section-renderer button { background: #3f3f3f; color: #fff; border: 0; border-radius: 18px; padding: 8px 14px; }
+  .side { width: 360px; }
+  ytd-engagement-panel-section-list-renderer { display: block; background: #212121; border-radius: 12px; padding: 12px; max-height: 420px; overflow: auto; }
+  ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"] { display: none; }
+  transcript-segment-view-model { display: flex; gap: 10px; padding: 4px 0; }
+  transcript-segment-view-model div:nth-child(2) { display: none; }
+</style>
+</head>
+<body>
+<div class="top">Demo video page <small>test page for YouTube Exam Mode</small></div>
+<main>
+  <div class="left">
+    <div id="movie_player" class="html5-video-player">
+      <video class="html5-main-video"></video>
+      <div class="frame"><pre>$ git switch -c login
+Switched to a new branch 'login'
+$ git merge login</pre></div>
+      <div class="bar"><i></i></div>
+    </div>
+    <h1 id="title">{{TITLE}}</h1>
+    <div class="desc" id="desc">Learn the git commands you actually use, with no jargon.</div>
+  </div>
+  <div class="side" id="side"></div>
+</main>
+<script>
+  // A <video> the test controls: no media, just time, play/pause and events.
+  (() => {
+    const v = document.querySelector("video");
+    const player = document.getElementById("movie_player");
+    const DURATION = {{DURATION}};
+    let t = 0, paused = true, dur = DURATION;
+    const fire = (type) => v.dispatchEvent(new Event(type));
+    const bar = () => (document.querySelector(".bar i").style.width = `${(100 * t) / dur}%`);
+    Object.defineProperty(v, "currentTime", { get: () => t, set: (x) => { t = Math.max(0, Math.min(dur, x)); bar(); fire("seeking"); fire("seeked"); fire("timeupdate"); } });
+    Object.defineProperty(v, "paused", { get: () => paused });
+    Object.defineProperty(v, "ended", { get: () => t >= dur });
+    Object.defineProperty(v, "duration", { get: () => dur });
+    v.play = () => { if (paused) { paused = false; fire("play"); fire("playing"); } return Promise.resolve(); };
+    v.pause = () => { if (!paused) { paused = true; fire("pause"); } };
+    window.__player = {
+      get t() { return t; },
+      get paused() { return paused; },
+      // Normal playback: a timeupdate every step, like a real player.
+      advance(dt) {
+        if (paused) return;
+        t = Math.min(dur, t + dt);
+        bar();
+        fire("timeupdate");
+        if (t >= dur) { paused = true; fire("pause"); fire("ended"); }
+      },
+      // During an ad the same <video> plays the ad, with the ad's own time.
+      ad(on, adTime) {
+        player.classList.toggle("ad-showing", on);
+        if (on) { this.saved = t; t = adTime || 0; } else { t = this.saved; }
+        fire("timeupdate");
+      },
+      setDuration(d) { dur = d; }
+    };
+    // YouTube's player plays and pauses on a click; count clicks that reach it.
+    window.__playerClicks = 0;
+    player.addEventListener("click", () => window.__playerClicks++);
+    window.__docKeys = 0;
+    document.addEventListener("keydown", () => window.__docKeys++);
+  })();
+
+  // The description's "Show transcript" button and the panel it opens,
+  // shaped like YouTube's (December 2026).
+  (() => {
+    const flags = new URLSearchParams(location.search);
+    function addSection() {
+      if (flags.get("notranscript") === "1") return;
+      const section = document.createElement("ytd-video-description-transcript-section-renderer");
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Show transcript");
+      b.textContent = "Show transcript";
+      b.addEventListener("click", openPanel);
+      section.append(b);
+      document.getElementById("desc").append(section);
+    }
+    async function openPanel() {
+      window.__panelOpens = (window.__panelOpens || 0) + 1;
+      const id = new URL(location.href).searchParams.get("v");
+      const lines = await fetch(`/__transcript/${id}`).then((r) => r.json());
+      await new Promise((r) => setTimeout(r, 400));
+      let panel = document.querySelector('ytd-engagement-panel-section-list-renderer[target-id="PAmodern_transcript_view"]');
+      if (!panel) {
+        panel = document.createElement("ytd-engagement-panel-section-list-renderer");
+        panel.setAttribute("target-id", "PAmodern_transcript_view");
+        document.getElementById("side").append(panel);
+      }
+      const close = document.createElement("div");
+      close.id = "visibility-button";
+      const cb = document.createElement("button");
+      cb.setAttribute("aria-label", "Close transcript");
+      cb.textContent = "✕";
+      cb.addEventListener("click", () => panel.setAttribute("visibility", "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN"));
+      close.append(cb);
+      const segs = lines.map(({ s, t }) => {
+        const el = document.createElement("transcript-segment-view-model");
+        const a = document.createElement("div");
+        a.setAttribute("aria-hidden", "true");
+        a.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+        const b = document.createElement("div");
+        b.textContent = `${s} seconds`;
+        const c = document.createElement("span");
+        c.setAttribute("role", "text");
+        c.textContent = t;
+        el.append(a, b, c);
+        return el;
+      });
+      panel.replaceChildren(close, ...segs);
+      panel.setAttribute("visibility", "ENGAGEMENT_PANEL_VISIBILITY_EXPANDED");
+    }
+    // The description loads a moment after the player; ?lazy=1 makes it slow.
+    setTimeout(addSection, flags.get("lazy") === "1" ? 3000 : 200);
+
+    // YouTube changes videos without reloading: new URL, new title, then this event.
+    window.__nav = (id, title) => {
+      history.pushState(null, "", `/watch?v=${id}`);
+      document.title = `${title} - YouTube`;
+      document.getElementById("title").textContent = title;
+      document.dispatchEvent(new Event("yt-navigate-finish"));
+    };
+  })();
+</script>
+{{SCRIPTS}}
+</body>
+</html>
