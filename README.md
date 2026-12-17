@@ -35,6 +35,10 @@ It also works in Edge, Brave and other Chromium browsers.
 - A README with screenshots, install steps, how it works and **what I learned**
 - A demo page and a test you can run with `node`
 
+## Contributing
+
+New to open source? This repo is a great place to start. Pick a [`good first issue`](https://github.com/arfin-parween/10-Crazy-Chrome-Extensions/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and follow [CONTRIBUTING.md](CONTRIBUTING.md). I review every PR myself.
+
 ## Follow along
 
 ⭐ Star the repo to get each new extension as it drops.
