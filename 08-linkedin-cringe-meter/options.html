@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Cringe Meter settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="" width="56" height="56">
+      <div>
+        <h1>LinkedIn Cringe Meter</h1>
+        <p class="tagline">Scores LinkedIn posts for cringe, with the exact lines that gave it away</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="key-h">
+      <h2 id="key-h">1. Your Anthropic API key</h2>
+      <p>Posts are scored by Claude, using your own API key. Create one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>.</p>
+      <div class="key-row">
+        <label for="key" class="sr-only">API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+        <button id="show" type="button" class="ghost" aria-pressed="false">Show</button>
+      </div>
+      <div class="key-row">
+        <button id="save" type="button">Save and check</button>
+        <button id="forget" type="button" class="ghost">Remove key</button>
+      </div>
+      <p id="key-status" class="status" role="status"></p>
+      <p class="note">The key is saved in this browser only (not synced) and is sent only to <code>api.anthropic.com</code>. LinkedIn never sees it.</p>
+    </section>
+
+    <section aria-labelledby="model-h">
+      <h2 id="model-h">2. Model</h2>
+      <div id="models" class="choices" role="radiogroup" aria-labelledby="model-h"></div>
+      <p class="note">Anthropic bills each post you score to your key, by the tokens it reads and writes. Every meter shows what it cost. A post scored once is remembered, so looking at it again is free.</p>
+    </section>
+
+    <section aria-labelledby="lang-h">
+      <h2 id="lang-h">3. Language</h2>
+      <div class="choices row" role="radiogroup" aria-labelledby="lang-h" id="language"></div>
+      <p class="note">The verdict and the plain-words translation come in this language. Quotes from the post stay as written.</p>
+    </section>
+
+    <section aria-labelledby="auto-h">
+      <h2 id="auto-h">4. Scoring</h2>
+      <label class="check"><input type="checkbox" id="auto"> Score posts by themselves as I scroll</label>
+      <p class="note">Off: a post is scored only when you click <strong>📈 Cringe check</strong> on it. On: every post that stays on screen for a moment and a half is scored, two at a time, and each one is billed to your key.</p>
+    </section>
+
+    <section aria-labelledby="privacy-h">
+      <h2 id="privacy-h">What gets sent</h2>
+      <p>The text of the post you score, and nothing else: not the author's name, not your profile, not the rest of the feed. It goes to Anthropic with your key and nowhere else. You can also select any text on LinkedIn, right-click it and pick <strong>📈 Check the cringe</strong>.</p>
+    </section>
+  </main>
+  <script src="cringe-core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

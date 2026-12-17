@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{CSP}}
+<title>Demo feed</title>
+<style>
+  body { margin: 0; background: #f4f2ee; font: 14px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: #1f1f1f; }
+  .top { background: #fff; border-bottom: 1px solid #e0dfdc; padding: 14px 24px; display: flex; gap: 12px; align-items: baseline; }
+  .top b { font-size: 18px; }
+  .top span { color: #666; }
+  main { max-width: 560px; margin: 20px auto; display: grid; gap: 10px; }
+  .feed-shared-update-v2 { background: #fff; border-radius: 10px; border: 1px solid #e0dfdc; padding: 14px 16px 6px; cursor: pointer; }
+  .update-components-actor { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #a7b6c9, #6f8299); flex: none; }
+  .update-components-actor__title { font-weight: 600; display: block; }
+  .update-components-actor__description { color: #666; font-size: 12px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .feed-shared-inline-show-more-text__see-more-less-toggle { border: 0; background: none; color: #666; font: inherit; padding: 0; }
+  .feed-shared-update-v2__update-content-wrapper { border: 1px solid #e0dfdc; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .photo { height: 220px; border-radius: 6px; background: linear-gradient(135deg, #c9b79c, #8d7a62); }
+  .social { border-top: 1px solid #ebeae7; margin-top: 10px; padding: 8px 0; color: #666; display: flex; gap: 20px; }
+  .comments-comment-entity { background: #f2f2f2; border-radius: 8px; padding: 8px 10px; margin: 6px 0 8px; font-size: 13px; }
+  .new-layout { background: #fff; border-radius: 10px; border: 1px dashed #b9b7b2; padding: 14px 16px; white-space: pre-line; }
+</style>
+</head>
+<body>
+<div class="top"><b>Demo feed</b><span>test page for LinkedIn Cringe Meter</span></div>
+<main id="feed">
+{{POSTS}}
+</main>
+<template id="more">{{MORE}}</template>
+<script>
+  // Like LinkedIn: clicking a post's body opens it. The meter's clicks must not.
+  window.__postClicks = 0;
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".feed-shared-update-v2")) window.__postClicks++; });
+  // The feed grows as you scroll.
+  window.__addPosts = () => document.getElementById("feed").append(document.getElementById("more").content.cloneNode(true));
+  // Like a framework re-render: the post's text block is replaced by a fresh copy.
+  window.__rerender = (id) => {
+    const wrap = document.querySelector(`[data-urn="urn:li:activity:${id}"] .feed-shared-update-v2__description-wrapper`);
+    wrap.replaceWith(wrap.cloneNode(true));
+  };
+</script>
+{{SCRIPTS}}
+</body>
+</html>
