@@ -25,7 +25,7 @@ Everything resets at midnight. Normal YouTube videos, the Facebook feed and ever
 
 ## The questions
 
-- **54 hand-written questions:** JavaScript and Python gotchas, SQL, Big-O, Git, HTTP, probability, Bayes, distributions and hypothesis tests.
+- **59 hand-written questions:** JavaScript and Python gotchas, SQL, Big-O, Git, HTTP, probability, Bayes, distributions and hypothesis tests.
 - **11 generators** that make fresh number questions every time: mean, median, range, percent change, z-scores, expected value, binary, loop counts, `range()` sums and more. You can't memorize your way out.
 - 40% of questions are generated, and the last 20 hand-written ones you saw are skipped.
 - Pick **Coding**, **Stats** or both in the popup.
@@ -33,7 +33,7 @@ Everything resets at midnight. Normal YouTube videos, the Facebook feed and ever
 Want to add your own? Add one to `DJ_BANK` in [`questions.js`](questions.js) and run the tests:
 
 ```js
-{ id: "c31", topic: "coding", label: "Python", q: "What does this print?", code: "print(2 ** 10)",
+{ id: "c36", topic: "coding", label: "Python", q: "What does this print?", code: "print(2 ** 10)",
   options: ["20", "1024", "100", "12"], answer: 1, explain: "** is power: 2¹⁰ = 1024." },
 ```
 
