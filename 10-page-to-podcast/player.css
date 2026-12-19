@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f5fc, #110d1c);
+  --card: light-dark(#ffffff, #1b1530);
+  --ink: light-dark(#1a1430, #ece8f7);
+  --muted: light-dark(#625b78, #a59fbd);
+  --line: light-dark(#e2dcf0, #332a4d);
+  --accent: light-dark(#7c3aed, #c4b5fd);
+  --on-accent: light-dark(#ffffff, #1e0b4b);
+  --a: light-dark(#f3e8ff, #2e1f4f);
+  --a-ink: light-dark(#5b21b6, #ddd0ff);
+  --b: light-dark(#fff1e6, #3a2616);
+  --b-ink: light-dark(#9a3412, #ffd2b0);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+header img { border-radius: 16px; flex: none; }
+.kicker { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+h1 { margin: 2px 0; font-size: 26px; line-height: 1.25; }
+.source { margin: 0; color: var(--muted); font-size: 14px; }
+.source a { color: var(--accent); }
+
+.deck { position: sticky; top: 0; z-index: 2; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 6px 20px light-dark(#7c3aed14, #0006); }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button { font: 600 15px system-ui, sans-serif; padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; background: var(--accent); color: var(--on-accent); min-height: 44px; }
+button:disabled { opacity: .45; cursor: default; }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+button.round { width: 44px; padding: 0; border-radius: 50%; background: transparent; color: var(--ink); border: 1px solid var(--line); font-size: 18px; }
+button.play { min-width: 120px; font-size: 17px; border-radius: 999px; }
+button:focus-visible, select:focus-visible, summary:focus-visible, .line:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.speed { margin-left: auto; color: var(--muted); font-size: 14px; display: flex; gap: 6px; align-items: center; }
+select { font: 14px system-ui, sans-serif; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 260px; }
+.status { margin: 10px 0 6px; min-height: 1.5em; color: var(--muted); font-size: 14px; }
+.progress { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+details { margin-top: 10px; font-size: 14px; }
+summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.voice-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.voice-row label { display: flex; gap: 6px; align-items: center; }
+.note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+.problem { background: light-dark(#fff4f2, #3a1814); border: 1px solid light-dark(#f4c7bf, #6b2a22); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+.problem p { margin: 0 0 10px; }
+.problem-actions { display: flex; gap: 8px; }
+
+.script { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.line { display: flex; gap: 10px; align-items: flex-start; max-width: 88%; cursor: pointer; border-radius: 16px; }
+.line .who { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.line .bubble { padding: 10px 14px; border-radius: 16px; border: 2px solid transparent; }
+.line .name { display: block; font-size: 12px; font-weight: 700; letter-spacing: .02em; opacity: .8; }
+.line.a .who, .line.a .bubble { background: var(--a); color: var(--a-ink); }
+.line.b { align-self: flex-end; flex-direction: row-reverse; }
+.line.b .who, .line.b .bubble { background: var(--b); color: var(--b-ink); }
+.line.b .bubble { text-align: left; }
+.line.now .bubble { border-color: currentColor; box-shadow: 0 4px 14px light-dark(#0001, #0005); }
+.line.said { opacity: .7; }
+.line.writing .bubble::after { content: " ▍"; animation: blink 1s steps(2) infinite; }
+@keyframes blink { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .line.writing .bubble::after { animation: none; } .progress span { transition: none; } }
+
+footer { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page to Podcast</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon128.png" alt="" width="64" height="64">
+      <div class="head-text">
+        <p class="kicker">🎙 Page to Podcast</p>
+        <h1 id="title">Getting the article…</h1>
+        <p id="source" class="source"></p>
+      </div>
+    </header>
+
+    <section class="deck" aria-label="Player">
+      <div class="controls">
+        <button id="prev" type="button" class="round" aria-label="Previous line" title="Previous line (←)" disabled>⏮</button>
+        <button id="play" type="button" class="play" disabled>▶ Play</button>
+        <button id="next" type="button" class="round" aria-label="Next line" title="Next line (→)" disabled>⏭</button>
+        <label class="speed">Speed
+          <select id="rate">
+            <option value="0.9">0.9×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.15">1.15×</option>
+            <option value="1.3">1.3×</option>
+          </select>
+        </label>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="progress" class="progress" aria-hidden="true"><span></span></div>
+      <details id="voices">
+        <summary>Voices</summary>
+        <div class="voice-row">
+          <label><span id="name-a">Host A</span> <select id="voice-a"></select></label>
+          <label><span id="name-b">Host B</span> <select id="voice-b"></select></label>
+        </div>
+        <p id="voice-note" class="note"></p>
+      </details>
+    </section>
+
+    <div id="problem" class="problem" role="alert" hidden>
+      <p id="problem-text"></p>
+      <div class="problem-actions">
+        <button id="problem-settings" type="button" hidden>Open settings</button>
+        <button id="problem-retry" type="button" class="ghost" hidden>Try again</button>
+      </div>
+    </div>
+
+    <ol id="script" class="script" aria-label="Episode script" aria-live="polite"></ol>
+
+    <footer id="footer" hidden>
+      <p id="cost" class="note"></p>
+      <div class="actions">
+        <button id="copy" type="button" class="ghost">Copy script</button>
+        <button id="download" type="button" class="ghost">Download .txt</button>
+        <button id="again" type="button" class="ghost">Make again</button>
+        <button id="settings" type="button" class="ghost">Settings</button>
+      </div>
+    </footer>
+  </main>
+  <script src="podcast-core.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ The first five are pure JavaScript. The last five use an LLM API.
 | 7 | [🎓 YouTube Exam Mode](07-youtube-exam-mode) | Pauses tutorials every few minutes and quizzes you on what was just explained | ✅ Done |
 | 8 | [📈 LinkedIn Cringe Meter](08-linkedin-cringe-meter) | Scores LinkedIn posts for cringe (*"I'm humbled to announce…"*) on a meter | ✅ Done |
 | 9 | [🗺 Explain This Repo](09-explain-this-repo) | One click on any GitHub repo gives an AI walkthrough of the architecture and where to start | ✅ Done |
-| 10 | 🎙 Page to Podcast | Turns any article into a two-person Hinglish podcast with an LLM and text-to-speech | 🔜 Coming soon |
+| 10 | [🎙 Page to Podcast](10-page-to-podcast) | Turns any article into a two-person Hinglish podcast with an LLM and text-to-speech | ✅ Done |
 
 ## Install any extension
 
@@ -41,7 +41,7 @@ New to open source? This repo is a great place to start. Pick a [`good first iss
 
 ## Follow along
 
-⭐ Star the repo to get each new extension as it drops.
+All ten are out. ⭐ Star the repo if one of them made your browser a little more fun.
 
 ## License
 

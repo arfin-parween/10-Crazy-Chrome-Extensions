@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --bg: light-dark(#f6f8fc, #0f1420); --card: light-dark(#ffffff, #172033); --ink: light-dark(#0f172a, #e8edf7); --muted: light-dark(#5b6475, #9aa6bd); --line: light-dark(#dbe2ee, #2b3650); --accent: #7c3aed; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+header img { border-radius: 14px; }
+h1 { margin: 0; font-size: 28px; }
+.tagline { margin: 2px 0 0; color: var(--muted); }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 0 0 10px; }
+a { color: light-dark(#7c3aed, #c4b5fd); }
+code { font: 14px ui-monospace, Consolas, monospace; }
+.key-row { display: flex; gap: 8px; margin-bottom: 10px; }
+input[type=password], input[type=text] { flex: 1; font: 15px ui-monospace, Consolas, monospace; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
+button { font: 600 15px system-ui, sans-serif; padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; background: light-dark(#7c3aed, #c4b5fd); color: light-dark(#fff, #1e0b4b); min-height: 44px; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .6; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.status { font-weight: 600; min-height: 1.5em; }
+.status[data-kind=ok] { color: light-dark(#1f7a3a, #8be0a4); }
+.status[data-kind=warn] { color: light-dark(#a15c00, #ffcf70); }
+.status[data-kind=bad] { color: light-dark(#b3261e, #ff9b8f); }
+.note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.choices { display: flex; flex-direction: column; gap: 6px; }
+.choices.row { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+.choices label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.price { color: var(--muted); font-size: 14px; margin-left: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
