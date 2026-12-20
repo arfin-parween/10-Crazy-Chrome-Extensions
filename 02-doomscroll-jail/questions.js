@@ -111,7 +111,7 @@ const DJ_BANK = [
       "Counts only unique emails", "Is always faster"], answer: 1,
     explain: "COUNT(column) skips NULL values, while COUNT(*) counts every row." },
   { id: "c35", topic: "coding", label: "SQL", q: "Which keyword removes duplicate rows from a SELECT result?",
-    options: ["UNIQUE", "DISTINCT", "GROUP", "ONLY"], answer: 1,
+    options: ["UNIQUE", "GROUP", "ONLY", "DISTINCT"], answer: 3,
     explain: "SELECT DISTINCT keeps one copy of each different row." },
 
   // ---------- stats ----------
