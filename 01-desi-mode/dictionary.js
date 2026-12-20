@@ -49,7 +49,7 @@ const DESI_DICTIONARY = {
   "free delivery": "Muft mein ghar tak",
   "place order": "Order pakka karo",
   "track order": "Order kahan pahuncha?",
-  "save changes": "Badlaav sambhal lo",
+  "save changes": "Changes sambhal lo",
   "upload file": "File chadha do",
   "select all": "Sab chun lo",
   "add to wishlist": "Dil mein rakho",
