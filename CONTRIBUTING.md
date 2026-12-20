@@ -5,7 +5,7 @@ Thanks for wanting to help! 🙌 This repo is made for first-time contributors: 
 ## Find something to work on
 
 1. Look at the [`good first issue`](https://github.com/arfin-parween/10-Crazy-Chrome-Extensions/issues?q=is%3Aopen+label%3A%22good+first+issue%22) list.
-2. Comment on the issue to claim it, so two people don't do the same work.
+2. Comment on the issue to claim it, and **wait until it's assigned to you** before opening a PR, so two people don't do the same work. Skip issues that already have an assignee.
 3. Have your own idea? Open an issue first and describe it.
 
 ## Make your change
