@@ -53,7 +53,7 @@ const DESI_DICTIONARY = {
   "upload file": "File chadha do",
   "select all": "Sab chun lo",
   "add to wishlist": "Dil mein rakho",
-  "limited time offer": "Jaldi karo, offer ja raha hai",
+  "limited time offer": "Jaldi karo, yeh mauka ja raha hai",
   "cash on delivery": "Paisa ghar par do",
 
   // Single words: UI text only (or everywhere in Full masala)
