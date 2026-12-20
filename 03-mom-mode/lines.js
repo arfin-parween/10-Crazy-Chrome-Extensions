@@ -9,19 +9,22 @@ const MOM_LINES = {
       { id: "d1a", text: "Beta, {mins} minute se screen pe ho. Thoda break le lo?", hi: "बेटा, {mins} मिनट से स्क्रीन पे हो। थोड़ा ब्रेक ले लो?" },
       { id: "d1b", text: "Aankhein kharab ho jayengi, beta. Paani piyo, thoda chalo.", hi: "आँखें खराब हो जाएँगी बेटा। पानी पियो, थोड़ा चलो।" },
       { id: "d1c", text: "Khana thanda ho raha hai! Laptop band karo, aa jao.", hi: "खाना ठंडा हो रहा है! लैपटॉप बंद करो, आ जाओ।" },
-      { id: "d1d", text: "Kab se ek hi jagah baithe ho. Kamar tedhi ho jayegi.", hi: "कब से एक ही जगह बैठे हो। कमर टेढ़ी हो जाएगी।" }
+      { id: "d1d", text: "Kab se ek hi jagah baithe ho. Kamar tedhi ho jayegi.", hi: "कब से एक ही जगह बैठे हो। कमर टेढ़ी हो जाएगी।" },
+      { id: "d1e", text: "Beta, gardan seedhi karo. {mins} minute se jhuke baithe ho.", hi: "बेटा, गर्दन सीधी करो। {mins} मिनट से झुके बैठे हो।" }
     ],
     2: [
       { id: "d2a", text: "Maine kya kaha tha? Break lo!", hi: "मैंने क्या कहा था? ब्रेक लो!" },
       { id: "d2b", text: "Sharma ji ka beta toh kab ka uth gaya.", hi: "शर्मा जी का बेटा तो कब का उठ गया।" },
       { id: "d2c", text: "Yeh 5 minute kabhi khatam nahi hote, hai na?", hi: "ये पाँच मिनट कभी खत्म नहीं होते, है ना?" },
-      { id: "d2d", text: "Ek baar mein sunte kyun nahi ho tum?", hi: "एक बार में सुनते क्यों नहीं हो तुम?" }
+      { id: "d2d", text: "Ek baar mein sunte kyun nahi ho tum?", hi: "एक बार में सुनते क्यों नहीं हो तुम?" },
+      { id: "d2e", text: "Screen band karo pehle, baaki baatein baad mein!", hi: "स्क्रीन बंद करो पहले, बाकी बातें बाद में!" }
     ],
     3: [
       { id: "d3a", text: "Bas! Ab main WiFi band kar rahi hoon!", hi: "बस! अब मैं वाईफ़ाई बंद कर रही हूँ!" },
       { id: "d3b", text: "Papa ko bulaun kya?", hi: "पापा को बुलाऊँ क्या?" },
       { id: "d3c", text: "Chappal dhoondh rahi hoon main...", hi: "चप्पल ढूँढ रही हूँ मैं..." },
-      { id: "d3d", text: "Teen baar bol chuki hoon. Ab chautha mauka nahi milega!", hi: "तीन बार बोल चुकी हूँ। अब चौथा मौका नहीं मिलेगा!" }
+      { id: "d3d", text: "Teen baar bol chuki hoon. Ab chautha mauka nahi milega!", hi: "तीन बार बोल चुकी हूँ। अब चौथा मौका नहीं मिलेगा!" },
+      { id: "d3e", text: "Bas, ab laptop mere kamre mein soyega!", hi: "बस, अब लैपटॉप मेरे कमरे में सोएगा!" }
     ]
   },
   night: {
