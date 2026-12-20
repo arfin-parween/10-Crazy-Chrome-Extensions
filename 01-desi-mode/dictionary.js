@@ -45,6 +45,16 @@ const DESI_DICTIONARY = {
   "new update": "Naya maal",
   "check out": "Dekho toh",
   "back to top": "Upar chalo",
+  "out of stock": "Maal khatam ho gaya",
+  "free delivery": "Muft mein ghar tak",
+  "place order": "Order pakka karo",
+  "track order": "Order kahan pahuncha?",
+  "save changes": "Changes sambhal lo",
+  "upload file": "File chadha do",
+  "select all": "Sab chun lo",
+  "add to wishlist": "Dil mein rakho",
+  "limited time offer": "Jaldi karo, offer ja raha hai",
+  "cash on delivery": "Paisa ghar par do",
 
   // Single words: UI text only (or everywhere in Full masala)
   "submit": "Bhej do",
