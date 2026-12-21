@@ -4,6 +4,8 @@
 
 A tiny pet lives in the corner of every page. Move your mouse and it walks over and sits next to it. Stop for 30 seconds and it curls up for a nap. Click it and you get hearts.
 
+![Cursor Pet demo](docs/demo.gif)
+
 ![Billi walking to the mouse](docs/walk.png)
 
 | Petted | Napping | The popup |
